@@ -16,7 +16,6 @@ class Example extends Phaser.Scene {
     this.cameras
       .add(512, 384, 512, 384)
       .setAngle(45)
-      .setAlpha(0.5)
       .setBackgroundColor(stringToColor(this.sys.settings.key))
       .centerOn(0, 0)
   }
@@ -64,7 +63,7 @@ new Phaser.Game({
     new Example({
       key: '5 no other plugins',
       active: true,
-      plugins: ['DisplayListWatcher']
+      plugins: ['DisplayListWatcher', 'LightsPlugin']
     }),
     new Example({ key: '6 active', active: true })
   ]
