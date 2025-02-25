@@ -4,7 +4,12 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { DisplayListWatcher } from './DisplayListWatcher.js'
 
 vi.mock('phaser', () => {
-  const Camera = vi.fn()
+  const Camera = vi.fn(function (x, y, width, height) {
+    this.x = x
+    this.y = y
+    this.width = width
+    this.height = height
+  })
 
   Camera.prototype.setBounds = vi.fn().mockReturnThis()
   Camera.prototype.setRoundPixels = vi.fn().mockReturnThis()
@@ -14,6 +19,17 @@ vi.mock('phaser', () => {
   const FixedKeyControl = vi.fn()
 
   FixedKeyControl.prototype.update = vi.fn()
+
+  const DrawingContext = vi.fn(function (renderer, options) {
+    this.renderer = renderer
+    this.autoClear = options.autoClear
+    this.camera = options.camera
+    this.useCanvas = options.useCanvas
+  })
+
+  DrawingContext.prototype.use = vi.fn()
+  DrawingContext.prototype.release = vi.fn()
+  DrawingContext.prototype.destroy = vi.fn()
 
   class ScenePlugin {
     constructor(scene, pluginManager) {
@@ -35,6 +51,9 @@ vi.mock('phaser', () => {
 
   return {
     default: {
+      AUTO: 0,
+      CANVAS: 1,
+      WEBGL: 2,
       Plugins: {
         ScenePlugin: ScenePlugin
       },
@@ -188,6 +207,11 @@ vi.mock('phaser', () => {
             ZERO: 48
           }
         }
+      },
+      Renderer: {
+        WebGL: {
+          DrawingContext: DrawingContext
+        }
       }
     }
   }
@@ -247,7 +271,7 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
             visible: true,
             destroy: vi.fn(),
             renderCanvas: vi.fn(),
-            renderWebGL: vi.fn(),
+            renderWebGLStep: vi.fn(),
             setPosition: vi.fn().mockReturnThis(),
             setText: vi.fn().mockReturnThis()
           }))
@@ -316,6 +340,12 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
     expect(plugin.controls).toBeNull()
   })
 
+  test('drawingContext is null', () => {
+    const plugin = new DisplayListWatcher(scene, pluginManager)
+
+    expect(plugin.drawingContext).toBeNull()
+  })
+
   test('modKey is null', () => {
     const plugin = new DisplayListWatcher(scene, pluginManager)
 
@@ -336,6 +366,7 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
 
     expect(plugin.camera).toBeNull()
     expect(plugin.controls).toBeNull()
+    expect(plugin.drawingContext).toBeNull()
     expect(plugin.modKey).toBeNull()
     expect(plugin.text).toBeNull()
 
@@ -343,6 +374,55 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
     expect(plugin.systems).toBeNull()
     expect(plugin.pluginManager).toBeNull()
     expect(plugin.game).toBeNull()
+  })
+
+  test('WebGL: boot, start, stop, destroy', () => {
+    expect(scene.sys.renderer.type).toBe(Phaser.WEBGL)
+
+    const plugin = new DisplayListWatcher(scene, pluginManager)
+
+    plugin.boot()
+
+    expect(plugin.renderDisplay).toBe(plugin.renderWebGL)
+
+    plugin.start()
+
+    expect(plugin.camera).toBeInstanceOf(Phaser.Cameras.Scene2D.Camera)
+    expect(plugin.camera.width).toBe(scene.sys.scale.width)
+    expect(plugin.camera.height).toBe(scene.sys.scale.height)
+
+    expect(plugin.drawingContext).toBeInstanceOf(
+      Phaser.Renderer.WebGL.DrawingContext
+    )
+    expect(plugin.drawingContext.autoClear).toBe(0)
+    expect(plugin.drawingContext.camera).toBe(plugin.camera)
+    expect(plugin.drawingContext.useCanvas).toBe(true)
+
+    plugin.stop()
+
+    expect(plugin.camera).toBeNull()
+    expect(plugin.drawingContext).toBeNull()
+
+    plugin.destroy()
+  })
+
+  test('Canvas: boot, start, stop, destroy', () => {
+    scene.sys.renderer.type = Phaser.CANVAS
+
+    expect(scene.sys.renderer.type).toBe(Phaser.CANVAS)
+
+    const plugin = new DisplayListWatcher(scene, pluginManager)
+
+    plugin.boot()
+
+    expect(plugin.renderDisplay).toBe(plugin.renderCanvas)
+
+    plugin.start()
+
+    expect(plugin.drawingContext).toBeNull()
+
+    plugin.stop()
+    plugin.destroy()
   })
 
   test('boot, (start, update, render, stop), destroy', () => {
