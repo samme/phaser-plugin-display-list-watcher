@@ -63,7 +63,7 @@ new Phaser.Game({
     new Example({
       key: '5 no other plugins',
       active: true,
-      plugins: ['DisplayListWatcher', 'LightsPlugin']
+      plugins: ['DisplayListWatcher']
     }),
     new Example({ key: '6 active', active: true })
   ]
