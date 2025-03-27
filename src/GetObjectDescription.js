@@ -20,16 +20,17 @@ const GetObjectDescription = (obj, precision = 1) => {
 
   const countStr = count === null ? '' : `(${count})`
 
-  if (type === 'DisplayList') {
-    output = `${obj.type} ${obj.name} ${countStr}`
-  } else {
+  if (typeof obj.depth === 'number') {
     const visible = obj.visible ? '+' : '-'
     const pos =
       typeof obj.x === 'number'
         ? `(${obj.x.toFixed(precision)}, ${obj.y.toFixed(precision)})`
         : ''
+    const depth = obj.depth.toFixed(precision)
 
-    output = `${visible} ${obj.type} ${obj.name} ${pos} ${obj.depth.toFixed(precision)} ${countStr}`
+    output = `${visible} ${obj.type} ${obj.name} ${pos} ${depth} ${countStr}`
+  } else {
+    output = `${obj.type} ${obj.name} ${countStr}`
   }
 
   output = output.replace(twoSpaces, ' ').trimEnd()
