@@ -102,6 +102,17 @@ describe('GetObjectDescription', () => {
     expect(result).toBe('+ Sprite spriteObject (10.0, 20.0) 5.0')
   })
 
+  test('returns correct description for CaptureFrame', () => {
+    const obj = {
+      type: 'CaptureFrame',
+      name: 'captureFrameObject',
+      depth: 1,
+      visible: true
+    }
+    const result = GetObjectDescription(obj)
+    expect(result).toBe('+ CaptureFrame captureFrameObject 1.0')
+  })
+
   test('returns correct description for invisible Sprite', () => {
     const obj = {
       type: 'Sprite',
