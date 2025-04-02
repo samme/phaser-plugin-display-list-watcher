@@ -50,8 +50,7 @@ new Phaser.Game({
     scene: [
       {
         key: 'DisplayListWatcher',
-        plugin: DisplayListWatcher,
-        start: true
+        plugin: DisplayListWatcher
       }
     ]
   },
