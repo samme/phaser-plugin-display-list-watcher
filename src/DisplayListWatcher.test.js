@@ -54,6 +54,7 @@ vi.mock('phaser', () => {
       AUTO: 0,
       CANVAS: 1,
       WEBGL: 2,
+      VERSION: '4.0.0 RC1',
       Plugins: {
         ScenePlugin: ScenePlugin
       },
@@ -356,6 +357,18 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
     const plugin = new DisplayListWatcher(scene, pluginManager)
 
     expect(plugin.text).toBeNull()
+  })
+
+  test('boot() should throw an error when Phaser.VERSION starts with 3', () => {
+    const versionSpy = vi
+      .spyOn(Phaser, 'VERSION', 'get')
+      .mockReturnValue('3.0.0')
+
+    const plugin = new DisplayListWatcher(scene, pluginManager)
+
+    expect(() => plugin.boot()).toThrow()
+
+    versionSpy.mockRestore()
   })
 
   test('boot and destroy', () => {
