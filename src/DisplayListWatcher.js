@@ -28,6 +28,15 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
   }
 
   boot() {
+    const { VERSION } = Phaser
+    const [majVer] = VERSION.split(/[. ]/).map(Number)
+
+    if (majVer !== 4) {
+      throw new Error(
+        `Phaser 4 is required but this is Phaser ${VERSION}. Use v1 of the plugin with Phaser 3.`
+      )
+    }
+
     const { cache, events, renderer, settings, textures } = this.systems
 
     console.debug('boot', settings.key)
