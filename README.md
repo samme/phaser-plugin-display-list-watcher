@@ -47,7 +47,7 @@ Install
 
 ```js
 // In preload():
-this.load.scenePlugin('DisplayListWatcher', 'https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-0')
+this.load.scenePlugin('DisplayListWatcher', 'https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-1')
 ```
 
 ### Module
@@ -70,7 +70,7 @@ new Phaser.Game({
 
 ```html
 <!-- after phaser.js -->
-<script src="https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-0"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-1"></script>
 ```
 
 ```js
