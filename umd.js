@@ -16,7 +16,7 @@ context('Phaser', () => {
   })
 
   test('is the required version', () => {
-    assert.propertyVal(Phaser, 'VERSION', '3.87')
+    assert.propertyVal(Phaser, 'VERSION', '4.0.0 RC7')
   })
 })
 
