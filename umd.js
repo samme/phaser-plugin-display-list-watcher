@@ -8,7 +8,7 @@ const { mocha, Mocha } = window
 
 mocha.setup('bdd')
 
-const { describe: context, test, before, after, beforeEach, afterEach } = Mocha
+const { describe: context, test } = Mocha
 
 context('Phaser', () => {
   test('is an object', () => {

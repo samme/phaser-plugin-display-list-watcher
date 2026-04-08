@@ -6,7 +6,7 @@ const { mocha, Mocha } = window
 
 mocha.setup('bdd')
 
-const { describe: context, test, before, after, beforeEach, afterEach } = Mocha
+const { describe: context, test, beforeEach, afterEach } = Mocha
 
 context('Phaser', () => {
   test('is an object', () => {
@@ -49,7 +49,7 @@ context('load.scenePlugin()', () => {
       .scenePlugin('DisplayListWatcher', 'dist/display-list-watcher.umd.js')
       .start()
 
-    scene.load.once('complete', (loader, totalComplete, totalFailed) => {
+    scene.load.once('complete', (_loader, totalComplete, totalFailed) => {
       assert.strictEqual(totalComplete, 1)
 
       assert.strictEqual(totalFailed, 0)

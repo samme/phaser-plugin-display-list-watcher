@@ -7,7 +7,7 @@ const { mocha, Mocha } = window
 
 mocha.setup('bdd')
 
-const { describe: context, test, before, after, beforeEach, afterEach } = Mocha
+const { describe: context, test } = Mocha
 
 context('Phaser', () => {
   test('is an object', () => {
@@ -27,10 +27,8 @@ context('DisplayListWatcher', () => {
 
 for (const config of [{ type: Phaser.CANVAS }, { type: Phaser.WEBGL }]) {
   context(`Add the plugin to the game (${JSON.stringify(config)})`, () => {
-    let game
-
     test('With `plugins.scene`, the plugin class is in the plugin manager', (done) => {
-      game = new Phaser.Game({
+      new Phaser.Game({
         ...config,
         plugins: {
           scene: [
@@ -42,7 +40,7 @@ for (const config of [{ type: Phaser.CANVAS }, { type: Phaser.WEBGL }]) {
           ]
         },
         callbacks: {
-          preBoot: (game) => {
+          preBoot: () => {
             console.debug('preBoot')
           },
           postBoot: (game) => {
