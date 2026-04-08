@@ -25,7 +25,9 @@ class Example extends Phaser.Scene {
   create() {
     this.add.blitter(0, 0, '__DEFAULT').create(0, 0)
     this.add.container(0, 0, [this.add.container(0, 0, this.add.container())])
+    this.add.gradient(undefined, 0, 0, 32, 32)
     this.add.layer([this.add.layer(this.add.layer())])
+    this.add.noise({}, 0, 0, 16, 16)
     this.add.particles(0, 0, '__DEFAULT')
     this.add.zone(0, 0, 1, 1)
     this.add.text(0, 0, '👀', { font: '72px sans-serif' }).setName('eyes')
