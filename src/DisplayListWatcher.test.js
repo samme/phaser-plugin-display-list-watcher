@@ -244,7 +244,7 @@ describe('new DisplayListWatcher(scene, pluginManager)', () => {
   let pluginManager
 
   beforeEach(() => {
-    game = { events: new EventEmitter(), plugins: null }
+    game = { config: {}, events: new EventEmitter(), plugins: null }
     pluginManager = { game }
     game.plugins = pluginManager
     scene = {

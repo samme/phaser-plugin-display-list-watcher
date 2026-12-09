@@ -44,12 +44,10 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     this.renderDisplay =
       renderer.type === WEBGL ? this.renderWebGL : this.renderCanvas
 
-    if (!textures.exists(fontTextureKey)) {
-      console.info(
-        'Expect "Texture key already in use" if multiple scenes use the plugin.'
-      )
-
+    if (!this.game.config.displayListWatcherAddedFontImage) {
       textures.addBase64(fontKey, fontImage)
+
+      this.game.config.displayListWatcherAddedFontImage = true
     }
 
     textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, () => {
