@@ -28,8 +28,13 @@ class Example extends Phaser.Scene {
     this.add.gradient(undefined, 0, 0, 32, 32)
     this.add.layer([this.add.layer(this.add.layer())])
     this.add.noise({}, 0, 0, 16, 16)
+
+    if (this.time !== undefined) {
+      this.add.noisecell2d({}, 0, 0, 16, 16)
+    }
+
     this.add.particles(0, 0, '__DEFAULT')
-    this.add.zone(0, 0, 1, 1)
+    this.add.shader(0, 0)
     this.add.text(0, 0, '👀', { font: '72px sans-serif' }).setName('eyes')
 
     const tilemap = this.make.tilemap({ data: [[0]] })
@@ -47,7 +52,8 @@ class Example extends Phaser.Scene {
 }
 
 new Phaser.Game({
-  // type: Phaser.CANVAS,
+  type: Phaser.WEBGL,
+  pixelArt: true,
   plugins: {
     scene: [
       {
