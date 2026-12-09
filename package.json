@@ -25,19 +25,21 @@
   ],
   "scripts": {
     "build": "vite build",
-    "check": "biome check src",
+    "check": "biome check src tests",
     "contents": "npm pack --dry-run",
     "dev": "vite",
-    "fix": "biome check --write *.js src",
+    "fix": "biome check --write *.js src tests",
     "prepublishOnly": "vitest run package.test.js",
     "preversion": "./preversion.sh",
-    "test": "vitest"
+    "test": "vitest",
+    "test:browser": "vitest run --project browser",
+    "test:unit": "vitest run --project unit"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "chai": "^5.1.2",
-    "mocha": "^11.0.1",
+    "@vitest/browser-playwright": "^5.1.2",
     "phaser": "4.2.1",
+    "playwright": "^1.65.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
