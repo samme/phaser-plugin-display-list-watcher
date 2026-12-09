@@ -7,6 +7,7 @@ Shows the scene display lists.
 
 Display
 -------
+The display format is
 
     ± type name (x, y) depth (count) 
 
@@ -14,7 +15,7 @@ Display
 
 `x`, `y`, and `depth` are rounded to the nearest 0.1.
 
-`count` is the number of children (Blitter, Container, Layer) or tiles (TilemapLayer).
+`count` is the number of children (Blitter, Container, Layer, ParticleEmitter) or tiles (TilemapLayer).
 
 Keyboard Controls
 -----------------
