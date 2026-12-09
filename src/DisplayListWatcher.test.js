@@ -61,6 +61,10 @@ vi.mock('phaser', () => {
       Textures: {
         Events: {
           ADD_KEY: 'add-'
+        },
+        FilterMode: {
+          LINEAR: 0,
+          NEAREST: 1
         }
       },
       Cache: {
