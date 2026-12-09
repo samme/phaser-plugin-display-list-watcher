@@ -10,6 +10,7 @@ const CacheEvents = Phaser.Cache.Events
 const CoreEvents = Phaser.Core.Events
 const KeyboardEvents = Phaser.Input.Keyboard.Events
 const SceneEvents = Phaser.Scenes.Events
+const { NEAREST } = Phaser.Textures.FilterMode
 const { KeyCodes } = Phaser.Input.Keyboard
 const ParseRetroFont = Phaser.GameObjects.RetroFont.Parse
 const { DrawingContext } = Phaser.Renderer.WebGL
@@ -50,8 +51,10 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
       this.game.config.displayListWatcherAddedFontImage = true
     }
 
-    textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, () => {
+    textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, (texture) => {
       console.debug('font texture added', fontTextureKey)
+
+      texture.setFilter(NEAREST)
 
       if (cache.bitmapFont.has(fontKey)) {
         console.debug('font already in cache, exit', fontKey)
