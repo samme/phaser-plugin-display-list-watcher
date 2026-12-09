@@ -269,8 +269,6 @@ describe('GetObjectDescription', () => {
   test('returns correct description for TilemapGPULayer', () => {
     const obj = {
       type: 'TilemapGPULayer',
-      tilesDrawn: 200,
-      tilesTotal: 400,
       name: 'name',
       visible: true,
       x: 10,
@@ -278,6 +276,6 @@ describe('GetObjectDescription', () => {
       depth: 5
     }
     const result = GetObjectDescription(obj)
-    expect(result).toBe('+ TilemapGPULayer name (10.0, 20.0) 5.0 (400)')
+    expect(result).toBe('+ TilemapGPULayer name (10.0, 20.0) 5.0')
   })
 })
