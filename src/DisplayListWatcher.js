@@ -45,7 +45,11 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
       renderer.type === WEBGL ? this.renderWebGL : this.renderCanvas
 
     if (!textures.exists(fontTextureKey)) {
-      this.addImage(fontKey, fontImage)
+      console.info(
+        'Expect "Texture key already in use" if multiple scenes use the plugin.'
+      )
+
+      textures.addBase64(fontKey, fontImage)
     }
 
     textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, () => {
@@ -77,36 +81,6 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     if (settings.isBooted) {
       this.start()
     }
-  }
-
-  // For Phaser v3.87. Avoids errors from duplicate keys.
-
-  addImage(key, url) {
-    const { textures } = this.systems
-
-    if (textures.exists(key)) {
-      console.debug('texture exists already, exit', key)
-    }
-
-    const image = new Image()
-
-    image.onload = function onload() {
-      image.onload = null
-
-      if (textures.exists(key)) {
-        console.debug('texture exists already, exit', key)
-
-        return
-      }
-
-      console.debug('addImage', key, image)
-
-      textures.addImage(key, image)
-    }
-
-    image.src = url
-
-    console.debug('new image', image)
   }
 
   onFontCacheAdded(cache, key) {
