@@ -9,7 +9,7 @@ describe('Phaser', () => {
   })
 
   test('is the required version', () => {
-    expect(Phaser.VERSION).toBe('4.2.1')
+    expect(Phaser.VERSION).toBe('4.3.0')
   })
 })
 

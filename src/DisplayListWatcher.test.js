@@ -54,7 +54,7 @@ vi.mock('phaser', () => {
       AUTO: 0,
       CANVAS: 1,
       WEBGL: 2,
-      VERSION: '4.0.0 RC1',
+      VERSION: '4.3.0',
       Plugins: {
         ScenePlugin: ScenePlugin
       },
