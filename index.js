@@ -35,19 +35,19 @@ class Example extends Phaser.Scene {
 
     this.add.particles(0, 0, '__DEFAULT')
     this.add.shader(0, 0)
+    this.add.spriteGPULayer(0, 0, '__DEFAULT')
     this.add.text(0, 0, '👀', { font: '72px sans-serif' }).setName('eyes')
 
     const tilemap = this.make.tilemap({ data: [[0]] })
     const tileset = tilemap.addTilesetImage('__DEFAULT')
 
     tilemap.createLayer(0, tileset)
-    tilemap.createBlankLayer(1, tileset).setName('blank')
 
     for (let i = 0; i < 100 * this.scene.getIndex(this); i++) {
       this.add.zone(i, i)
     }
 
-    this.add.zone(0, 0).setName('end')
+    this.add.zone(-1, -1).setName('last')
   }
 }
 
