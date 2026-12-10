@@ -23,6 +23,7 @@ class Example extends Phaser.Scene {
   preload() {}
 
   create() {
+    this.add.sky('night').addStars()
     this.add.blitter(0, 0, '__DEFAULT').create(0, 0)
     this.add.container(0, 0, [this.add.container(0, 0, this.add.container())])
     this.add.gradient(undefined, 0, 0, 32, 32)
@@ -36,6 +37,7 @@ class Example extends Phaser.Scene {
     this.add.particles(0, 0, '__DEFAULT')
     this.add.shader(0, 0)
     this.add.spriteGPULayer(0, 0, '__DEFAULT')
+    this.add.stamp(0, 0, '__DEFAULT')
     this.add.text(0, 0, '👀', { font: '72px sans-serif' }).setName('eyes')
 
     const tilemap = this.make.tilemap({ data: [[0]] })
