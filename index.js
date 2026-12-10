@@ -16,7 +16,6 @@ class Example extends Phaser.Scene {
     this.cameras
       .add(512, 384, 512, 384)
       .setAngle(45)
-      .setAlpha(0.5)
       .setBackgroundColor(stringToColor(this.sys.settings.key))
       .centerOn(0, 0)
   }
@@ -24,35 +23,44 @@ class Example extends Phaser.Scene {
   preload() {}
 
   create() {
+    this.add.sky('night').addStars()
     this.add.blitter(0, 0, '__DEFAULT').create(0, 0)
     this.add.container(0, 0, [this.add.container(0, 0, this.add.container())])
+    this.add.gradient(undefined, 0, 0, 32, 32)
     this.add.layer([this.add.layer(this.add.layer())])
+    this.add.noise({}, 0, 0, 16, 16)
+
+    if (this.time !== undefined) {
+      this.add.noisecell2d({}, 0, 0, 16, 16)
+    }
+
     this.add.particles(0, 0, '__DEFAULT')
-    this.add.zone(0, 0, 1, 1)
+    this.add.shader(0, 0)
+    this.add.spriteGPULayer(0, 0, '__DEFAULT')
+    this.add.stamp(0, 0, '__DEFAULT')
     this.add.text(0, 0, '👀', { font: '72px sans-serif' }).setName('eyes')
 
     const tilemap = this.make.tilemap({ data: [[0]] })
     const tileset = tilemap.addTilesetImage('__DEFAULT')
 
     tilemap.createLayer(0, tileset)
-    tilemap.createBlankLayer(1, tileset).setName('blank')
 
     for (let i = 0; i < 100 * this.scene.getIndex(this); i++) {
       this.add.zone(i, i)
     }
 
-    this.add.zone(0, 0).setName('end')
+    this.add.zone(-1, -1).setName('last')
   }
 }
 
 new Phaser.Game({
-  // type: Phaser.CANVAS,
+  type: Phaser.WEBGL,
+  pixelArt: true,
   plugins: {
     scene: [
       {
         key: 'DisplayListWatcher',
-        plugin: DisplayListWatcher,
-        start: true
+        plugin: DisplayListWatcher
       }
     ]
   },

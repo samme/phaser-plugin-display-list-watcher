@@ -81,6 +81,13 @@ describe('WalkDisplayListObj', () => {
       ]
     }
     const result = WalkDisplayListObj(obj, [], 0, 1)
+    expect(result).toEqual([
+      'root',
+      '  child1',
+      '    [ 1 more ... ]',
+      '  child2',
+      '    [ 1 more ... ]'
+    ])
   })
 
   test('should respect maxDepth parameter with maxDepth = 2', () => {

@@ -4,13 +4,16 @@ import fontImage from './proggy_clean_inv.png'
 import WalkDisplayListObj from './WalkDisplayListObject'
 
 const { POSITIVE_INFINITY } = Number
+const { WEBGL } = Phaser
 const TextureEvents = Phaser.Textures.Events
 const CacheEvents = Phaser.Cache.Events
 const CoreEvents = Phaser.Core.Events
 const KeyboardEvents = Phaser.Input.Keyboard.Events
 const SceneEvents = Phaser.Scenes.Events
+const { NEAREST } = Phaser.Textures.FilterMode
 const { KeyCodes } = Phaser.Input.Keyboard
 const ParseRetroFont = Phaser.GameObjects.RetroFont.Parse
+const { DrawingContext } = Phaser.Renderer.WebGL
 const fontTextureKey = fontData.image
 const fontKey = fontData.image
 
@@ -20,21 +23,38 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
 
     this.camera = null
     this.controls = null
+    this.drawingContext = null
     this.modKey = null
     this.text = null
   }
 
   boot() {
-    const { cache, events, settings, textures } = this.systems
+    const { VERSION } = Phaser
+    const [majVer] = VERSION.split(/[. ]/).map(Number)
+
+    if (majVer !== 4) {
+      throw new Error(
+        `Phaser 4 is required but this is Phaser ${VERSION}. Use v1 of the plugin with Phaser 3.`
+      )
+    }
+
+    const { cache, events, renderer, settings, textures } = this.systems
 
     console.debug('boot', settings.key)
 
-    if (!textures.exists(fontTextureKey)) {
-      this.addImage(fontKey, fontImage)
+    this.renderDisplay =
+      renderer.type === WEBGL ? this.renderWebGL : this.renderCanvas
+
+    if (!this.game.config.displayListWatcherAddedFontImage) {
+      textures.addBase64(fontKey, fontImage)
+
+      this.game.config.displayListWatcherAddedFontImage = true
     }
 
-    textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, () => {
+    textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, (texture) => {
       console.debug('font texture added', fontTextureKey)
+
+      texture.setFilter(NEAREST)
 
       if (cache.bitmapFont.has(fontKey)) {
         console.debug('font already in cache, exit', fontKey)
@@ -62,36 +82,6 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     if (settings.isBooted) {
       this.start()
     }
-  }
-
-  // For Phaser v3.87. Avoids errors from duplicate keys.
-
-  addImage(key, url) {
-    const { textures } = this.systems
-
-    if (textures.exists(key)) {
-      console.debug('texture exists already, exit', key)
-    }
-
-    const image = new Image()
-
-    image.onload = function onload() {
-      image.onload = null
-
-      if (textures.exists(key)) {
-        console.debug('texture exists already, exit', key)
-
-        return
-      }
-
-      console.debug('addImage', key, image)
-
-      textures.addImage(key, image)
-    }
-
-    image.src = url
-
-    console.debug('new image', image)
   }
 
   onFontCacheAdded(cache, key) {
@@ -127,6 +117,14 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
       .setBounds(0, 0, POSITIVE_INFINITY, POSITIVE_INFINITY)
       .setRoundPixels(true)
 
+    if (renderer.type === WEBGL) {
+      this.drawingContext = new DrawingContext(renderer, {
+        autoClear: 0,
+        camera: this.camera,
+        useCanvas: true
+      })
+    }
+
     if (keyboard) {
       events.on(SceneEvents.UPDATE, this.update, this)
 
@@ -136,11 +134,6 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     // this.background = this.systems.add.rectangle(0, 0, width, height, 0, 0.5);
 
     this.text = make.bitmapText({ font: fontKey }, false)
-
-    this.renderText =
-      renderer.type === Phaser.WEBGL
-        ? this.text.renderWebGL
-        : this.text.renderCanvas
   }
 
   stop() {
@@ -173,12 +166,17 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
       keyboard.removeKey(down)
     }
 
+    if (this.drawingContext) {
+      this.drawingContext.destroy()
+    }
+
     if (this.text) {
       this.text.destroy()
     }
 
     this.camera = null
     this.controls = null
+    this.drawingContext = null
     this.modKey = null
   }
 
@@ -193,7 +191,7 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
       return
     }
 
-    const { displayList, renderer, scenePlugin, settings } = this.systems
+    const { displayList, scenePlugin, settings } = this.systems
     const x = 256 * scenePlugin.getIndex(this.scene)
     const y = 0
 
@@ -212,11 +210,21 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     this.camera.setBounds(0, 0, POSITIVE_INFINITY, this.text.height)
     this.camera.preRender()
 
-    this.renderText(renderer, this.text, this.camera)
+    this.renderDisplay()
+  }
 
-    if (renderer.type === Phaser.WEBGL) {
-      renderer.flush()
-    }
+  renderDisplay() {}
+
+  renderWebGL() {
+    const { drawingContext, text } = this
+
+    drawingContext.use()
+    text.renderWebGLStep(drawingContext.renderer, text, drawingContext)
+    drawingContext.release()
+  }
+
+  renderCanvas() {
+    this.text.renderCanvas(this.systems.renderer, this.text, this.camera)
   }
 
   destroy() {

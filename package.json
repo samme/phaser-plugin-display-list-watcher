@@ -1,6 +1,6 @@
 {
   "name": "phaser-plugin-display-list-watcher",
-  "version": "1.2.1",
+  "version": "2.0.0-2",
   "description": "Shows the scene display lists",
   "keywords": [
     "phaser",
@@ -10,7 +10,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/samme/phaser-plugin-display-list-watcher.git"
+    "url": "git+https://github.com/samme/phaser-plugin-display-list-watcher.git"
   },
   "bugs": {
     "url": "https://github.com/samme/phaser-plugin-display-list-watcher/issues"
@@ -25,23 +25,26 @@
   ],
   "scripts": {
     "build": "vite build",
-    "check": "biome check src",
+    "check": "biome check src tests",
     "contents": "npm pack --dry-run",
     "dev": "vite",
-    "fix": "biome check --write *.js src",
+    "fix": "biome check --write *.js src tests",
     "prepublishOnly": "vitest run package.test.js",
     "preversion": "./preversion.sh",
-    "test": "vitest"
+    "pretest": "npm run build",
+    "test": "vitest",
+    "test:browser": "vitest run --project browser",
+    "test:unit": "vitest run --project unit"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "chai": "^5.1.2",
-    "mocha": "^11.0.1",
-    "phaser": "3.88.2",
-    "vite": "^6.0.2",
-    "vitest": "^3.0.7"
+    "@vitest/browser-playwright": "^5.1.2",
+    "phaser": "4.3.0",
+    "playwright": "^1.65.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "phaser": "^3.60.0"
+    "phaser": "^4.0.0"
   }
 }
