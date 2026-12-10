@@ -31,6 +31,7 @@
     "fix": "biome check --write *.js src tests",
     "prepublishOnly": "vitest run package.test.js",
     "preversion": "./preversion.sh",
+    "pretest": "npm run build",
     "test": "vitest",
     "test:browser": "vitest run --project browser",
     "test:unit": "vitest run --project unit"
