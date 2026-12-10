@@ -20,10 +20,6 @@ export default defineConfig({
     },
     minify: false
   },
-  esbuild: {
-    drop: ['console'],
-    legalComments: 'eof'
-  },
   test: {
     projects: [
       {

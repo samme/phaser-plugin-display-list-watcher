@@ -40,8 +40,6 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
 
     const { cache, events, renderer, settings, textures } = this.systems
 
-    console.debug('boot', settings.key)
-
     this.renderDisplay =
       renderer.type === WEBGL ? this.renderWebGL : this.renderCanvas
 
@@ -52,32 +50,22 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     }
 
     textures.once(`${TextureEvents.ADD_KEY}${fontTextureKey}`, (texture) => {
-      console.debug('font texture added', fontTextureKey)
-
       texture.setFilter(NEAREST)
 
       if (cache.bitmapFont.has(fontKey)) {
-        console.debug('font already in cache, exit', fontKey)
-
         return
       }
-
-      console.debug('add bitmapFont', fontKey, fontData)
 
       cache.bitmapFont.add(fontKey, ParseRetroFont(this.scene, fontData))
     })
 
     if (settings.key === '__SYSTEM') {
-      console.debug('leave system scene')
-
       return
     }
 
     events.on(SceneEvents.START, this.start, this)
     events.on(SceneEvents.SHUTDOWN, this.stop, this)
     events.on(SceneEvents.DESTROY, this.destroy, this)
-
-    console.debug('scene isBooted', settings.isBooted)
 
     if (settings.isBooted) {
       this.start()
@@ -101,11 +89,7 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
     const keyboard = input?.keyboard
     const { width, height } = this.systems.scale
 
-    console.debug('start', this.systems.settings.key)
-
     if (!fontCache.exists(fontKey)) {
-      console.debug('abort start, wait for fontCache')
-
       fontCache.events.on(CacheEvents.ADD, this.onFontCacheAdded, this)
 
       return
@@ -138,10 +122,8 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
 
   stop() {
     const { game } = this
-    const { cache, events, input, settings } = this.systems
+    const { cache, events, input } = this.systems
     const keyboard = input?.keyboard
-
-    console.debug('stop', settings.key, settings.status)
 
     cache.bitmapFont.events.off(CacheEvents.ADD, this.onFontCacheAdded, this)
 
@@ -248,8 +230,6 @@ export class DisplayListWatcher extends Phaser.Plugins.ScenePlugin {
 
     if (!method) return
 
-    console.debug(event.keyCode, method.name)
-
     method.call(this)
   }
 
@@ -313,5 +293,3 @@ proto.keyMap = {
   [KeyCodes.X]: proto.show,
   [KeyCodes.Z]: proto.toggle
 }
-
-console.debug('keyMap', proto.keyMap)
