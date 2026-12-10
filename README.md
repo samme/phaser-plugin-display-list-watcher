@@ -7,6 +7,7 @@ Shows the scene display lists.
 
 Display
 -------
+
 The display format is
 
     ± type name (x, y) depth (count) 
@@ -15,7 +16,7 @@ The display format is
 
 `x`, `y`, and `depth` are rounded to the nearest 0.1.
 
-`count` is the number of children (Blitter, Container, Layer, ParticleEmitter) or tiles (TilemapLayer).
+`count` is the number of children (Blitter, Container, Layer, ParticleEmitter, SpriteGPULayer) or tiles (TilemapLayer).
 
 Keyboard Controls
 -----------------
@@ -42,13 +43,15 @@ If you have stopped scenes that you never need to use again, you could remove th
 Install
 -------
 
+Since v2 of the plugin, Phaser 4 is required. For Phaser 3, use [v1 of the plugin](https://github.com/samme/phaser-plugin-display-list-watcher/releases/tag/v1.2.1) instead.
+
 ### Quick Load
 
 - [Quick load example](https://phaser.io/sandbox/W8VM9ZYG)
 
 ```js
 // In preload():
-this.load.scenePlugin('DisplayListWatcher', 'https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-1')
+this.load.scenePlugin('DisplayListWatcher', 'https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0')
 ```
 
 ### Module
@@ -71,7 +74,7 @@ new Phaser.Game({
 
 ```html
 <!-- after phaser.js -->
-<script src="https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser-plugin-display-list-watcher@2.0.0"></script>
 ```
 
 ```js
